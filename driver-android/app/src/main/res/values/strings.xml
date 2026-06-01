@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">Bus Tracker Driver</string>
+    <string name="status_idle">Ready to login</string>
+    <string name="status_logging_in">Logging in...</string>
+    <string name="status_sharing">Live location sharing started</string>
+    <string name="status_stopped">Location sharing stopped</string>
+</resources>

@@ -1,0 +1,10 @@
+[
+    {
+        "merged": "com.example.bustrackerdriver.app-mergeDebugResources-36:/layout/activity_main.xml",
+        "source": "com.example.bustrackerdriver.app-main-39:/layout/activity_main.xml"
+    },
+    {
+        "merged": "C:\\Users\\MY\\.gradle\\daemon\\9.3.1\\com.example.bustrackerdriver.app-mergeDebugResources-36:\\layout\\activity_main.xml",
+        "source": "C:\\Users\\MY\\.gradle\\daemon\\9.3.1\\com.example.bustrackerdriver.app-main-39:\\layout\\activity_main.xml"
+    }
+]

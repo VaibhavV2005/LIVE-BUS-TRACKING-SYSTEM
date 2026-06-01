@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>Sagar Go | Live Map</title>
+    
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link rel="stylesheet" href="./styles.css?v=super_fresh_01" />
+    
+    <style>
+      /* Ensure Map Takes Full Viewport without scrolling */
+      html, body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100vh;
+        height: 100dvh; 
+        overflow: hidden; 
+      }
+
+      /* Clean Leaflet overrides */
+      .leaflet-control-zoom {
+        border: none !important;
+        box-shadow: 0 8px 24px rgba(0,0,0,0.15) !important;
+        margin-bottom: 24px !important;
+        margin-right: 16px !important;
+      }
+      .leaflet-control-zoom a {
+        color: #000 !important;
+        background: #fff !important;
+      }
+
+      /* Modern Premium Loading Spinner */
+      .loading-spinner {
+        border: 4px solid rgba(0, 0, 0, 0.1);
+        border-left-color: #000000;
+        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+        animation: spin 1s linear infinite;
+        margin: 0 auto 1rem auto;
+      }
+
+      @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+
+      .hidden {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body class="map-page map-only-mode relative w-full h-full bg-[#e5e3df] font-sans antialiased">
+    
+    <div class="absolute inset-0 w-full h-full">
+      
+      <div id="map" class="absolute inset-0 z-0 w-full h-full"></div>
+
+      <button 
+        id="mapBackButton" 
+        type="button" 
+        class="absolute left-4 sm:left-6 z-[1050] flex items-center justify-center w-12 h-12 bg-white text-black rounded-full shadow-[0_8px_20px_rgba(0,0,0,0.15)] hover:bg-gray-50 hover:scale-105 active:scale-95 transition-all" 
+        style="top: max(16px, env(safe-area-inset-top));"
+        aria-label="Go back">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-6 h-6 pr-0.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+        </svg>
+      </button>
+      
+      <div id="mapLoadingOverlay" class="absolute inset-0 z-[1000] flex items-center justify-center bg-white/60 backdrop-blur-md transition-opacity duration-300 visible" aria-live="polite">
+        <div class="p-8 rounded-3xl bg-white border border-gray-200 shadow-[0_20px_50px_rgba(0,0,0,0.1)] max-w-[90%] sm:max-w-sm text-center transform transition-all">
+          <div class="loading-spinner"></div>
+          <p class="text-sm font-bold tracking-wide text-gray-900">Connecting to Live Feed...</p>
+        </div>
+      </div>
+      
+      <div id="mapEmptyState" class="absolute inset-0 z-[1000] flex items-center justify-center pointer-events-none hidden">
+        <div class="pointer-events-auto bg-white border border-gray-200 shadow-[0_24px_60px_rgba(0,0,0,0.12)] rounded-3xl p-6 sm:p-8 max-w-[90%] sm:max-w-md mx-auto text-center">
+          
+          <p class="text-xs font-black uppercase tracking-widest text-red-500 mb-3">Signal Lost</p>
+          <h2 class="text-xl sm:text-2xl font-bold text-black mb-3 leading-tight">No live data found.</h2>
+          <p class="text-sm text-gray-500 leading-relaxed mb-6">We couldn't connect to this vehicle. Check the bus number or ensure the driver has started tracking.</p>
+          
+          <button onclick="window.location.reload()" class="w-full px-6 py-3 bg-black hover:bg-gray-800 text-white text-sm font-bold rounded-full transition-all active:scale-95">
+            Refresh Map
+          </button>
+          
+        </div>
+      </div>
+      
+      <div class="hidden" aria-hidden="true">
+        <div id="socketState"></div>
+        <div id="lastUpdated"></div>
+        <div id="selectedBusCard"></div>
+        <div id="busSummary"></div>
+        <div id="stopList"></div>
+        <div id="trackingTitle"></div>
+        <div id="trackingSubtitle"></div>
+        <button id="refreshButton" type="button"></button>
+        <div id="remainingDistance"></div>
+        <div id="freshnessBadge"></div>
+        <div id="routeChipBus"></div>
+        <div id="routeChipName"></div>
+        <div id="journeyStart"></div>
+        <div id="journeyEnd"></div>
+        <div id="recentTrackStrip"></div>
+      </div>
+
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    
+    <script src="./config.js?v=super_fresh_01"></script>
+    <script src="./app.js?v=super_fresh_01"></script>
+  </body>
+</html>

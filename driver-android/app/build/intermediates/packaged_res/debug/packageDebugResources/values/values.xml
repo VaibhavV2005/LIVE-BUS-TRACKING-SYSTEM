@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:ns1="http://schemas.android.com/tools">
+    <color name="background">#07111F</color>
+    <color name="ic_launcher_background">#2A4858</color>
+    <color name="seed">#248BFF</color>
+    <string name="app_name">Bus Tracker Driver</string>
+    <string name="status_idle">Ready to login</string>
+    <string name="status_logging_in">Logging in...</string>
+    <string name="status_sharing">Live location sharing started</string>
+    <string name="status_stopped">Location sharing stopped</string>
+    <style name="Theme.BusTrackerDriver" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">#248BFF</item>
+        <item name="colorPrimaryVariant">#0C1B2E</item>
+        <item name="colorSecondary">#17D1B5</item>
+        <item name="android:statusBarColor" ns1:targetApi="l">#07111F</item>
+        <item name="android:navigationBarColor" ns1:targetApi="l">#07111F</item>
+    </style>
+</resources>

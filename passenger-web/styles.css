@@ -1,0 +1,549 @@
+/* =========================================================
+   Variables & Theme Configuration
+   ========================================================= */
+:root {
+  /* Light Theme */
+  --bg-base: #FFFFFF;
+  --bg-surface: #F6F6F6;
+  --bg-card: #FFFFFF;
+  --text-main: #000000;
+  --text-muted: #545454;
+  --border-color: #E2E2E2;
+  
+  --primary-color: #000000;
+  --primary-text: #FFFFFF;
+  --primary-hover: #333333;
+  --success-color: #05a357;
+  --danger-color: #e11900;
+  
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.08);
+  --shadow-md: 0 8px 24px rgba(0,0,0,0.08);
+  --radius-md: 12px;
+  --radius-lg: 24px;
+}
+
+body.dark-theme {
+  /* Dark Theme */
+  --bg-base: #000000;
+  --bg-surface: #121212;
+  --bg-card: #1A1A1A;
+  --text-main: #FFFFFF;
+  --text-muted: #A6A6A6;
+  --border-color: #333333;
+  
+  --primary-color: #FFFFFF;
+  --primary-text: #000000;
+  --primary-hover: #E2E2E2;
+  
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.4);
+  --shadow-md: 0 8px 24px rgba(0,0,0,0.4);
+}
+
+/* =========================================================
+   Base Layout & Typography
+   ========================================================= */
+* { 
+  margin: 0; 
+  padding: 0; 
+  box-sizing: border-box; 
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-base);
+  color: var(--text-main);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+a { 
+  text-decoration: none; 
+  color: inherit; 
+}
+
+.shell { 
+  max-width: 1280px; 
+  margin: 0 auto; 
+  padding: 0 24px; 
+}
+
+.text-muted { 
+  color: var(--text-muted); 
+}
+
+.ambient-bg {
+  position: fixed; 
+  inset: 0; 
+  z-index: -1;
+  background: radial-gradient(circle at top right, rgba(100,100,100,0.05), transparent 40%);
+  pointer-events: none;
+}
+
+/* =========================================================
+   Navigation / Header
+   ========================================================= */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background-color: var(--bg-base);
+  border-bottom: 1px solid var(--border-color);
+  padding: 16px 0;
+}
+
+.header-container {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap; 
+  gap: 16px;
+}
+
+.nav-brand {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-right: auto; 
+}
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* =========================================================
+   Components (Buttons & Inputs)
+   ========================================================= */
+.btn-primary {
+  background-color: var(--primary-color);
+  color: var(--primary-text);
+  padding: 12px 24px;
+  border-radius: 99px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  text-align: center;
+}
+
+.btn-primary:hover { 
+  background-color: var(--primary-hover); 
+}
+
+.theme-toggle-btn {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  width: 44px; 
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.theme-toggle-btn:hover { 
+  background: var(--border-color); 
+}
+
+.theme-toggle-btn svg { 
+  width: 20px; 
+  height: 20px; 
+}
+
+body:not(.dark-theme) .icon-sun { display: block; }
+body:not(.dark-theme) .icon-moon { display: none; }
+body.dark-theme .icon-sun { display: none; }
+body.dark-theme .icon-moon { display: block; }
+
+.search-input {
+  flex: 1;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  padding: 16px 20px;
+  border-radius: var(--radius-md);
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.search-input:focus { 
+  border-color: var(--primary-color); 
+}
+
+.flat-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  box-shadow: var(--shadow-sm);
+}
+
+.signal-chip {
+  background: rgba(5, 163, 87, 0.15);
+  color: var(--success-color);
+  padding: 6px 12px; 
+  border-radius: 99px;
+  font-weight: 600; 
+  font-size: 0.8rem;
+  display: flex; 
+  align-items: center; 
+  gap: 6px;
+}
+
+.signal-chip .dot {
+  width: 8px; 
+  height: 8px; 
+  border-radius: 50%;
+  background: var(--success-color);
+}
+
+/* =========================================================
+   Home Page Layout
+   ========================================================= */
+.home-shell { 
+  padding-top: 40px; 
+  padding-bottom: 60px; 
+}
+
+.hero-layout-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  margin-bottom: 80px;
+}
+
+.hero-search-card h1 {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  margin-bottom: 16px;
+}
+
+.hero-text { 
+  font-size: 1.1rem; 
+  margin-bottom: 32px; 
+}
+
+.hero-search-row {
+  display: flex; 
+  gap: 12px; 
+  margin-bottom: 32px;
+}
+
+.hero-stat-grid {
+  display: grid; 
+  grid-template-columns: repeat(3, 1fr); 
+  gap: 16px;
+}
+
+.stat-card {
+  padding: 16px;
+  background: var(--bg-surface);
+  border-radius: var(--radius-md);
+}
+
+.stat-card strong { 
+  display: block; 
+  font-size: 2rem; 
+  font-weight: 700; 
+}
+
+.stat-card span { 
+  font-size: 0.85rem; 
+  color: var(--text-muted); 
+}
+
+.hero-panel-top { 
+  display: flex; 
+  justify-content: space-between; 
+  margin-bottom: 24px; 
+}
+
+.hero-route-copy h2 { 
+  font-size: 2rem; 
+  margin-bottom: 8px; 
+}
+
+/* =========================================================
+   Data Grids
+   ========================================================= */
+.home-section-block { margin-bottom: 60px; }
+.section-heading { margin-bottom: 24px; }
+.section-heading h2 { font-size: 1.75rem; }
+
+.card-grid {
+  display: grid; 
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); 
+  gap: 20px;
+}
+
+.insight-grid {
+  display: grid; 
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); 
+  gap: 32px;
+}
+
+.mini-card-grid {
+  display: grid; 
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); 
+  gap: 12px;
+}
+
+.card-grid > div, .mini-card-grid > div {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  transition: transform 0.2s, box-shadow 0.2s;
+  cursor: pointer;
+}
+
+.card-grid > div:hover, .mini-card-grid > div:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+/* =========================================================
+   Footer
+   ========================================================= */
+.site-footer {
+  border-top: 1px solid var(--border-color);
+  background: var(--bg-surface);
+  padding: 60px 0 30px;
+}
+
+.footer-grid {
+  display: grid; 
+  grid-template-columns: 2fr 1fr; 
+  gap: 40px; 
+  margin-bottom: 40px;
+}
+
+.footer-brand h3 { 
+  font-size: 1.25rem; 
+  margin-bottom: 12px; 
+}
+
+.footer-links h4 { 
+  margin-bottom: 16px; 
+  font-size: 0.9rem; 
+  text-transform: uppercase; 
+}
+
+.footer-links a { 
+  display: block; 
+  margin-bottom: 12px; 
+  color: var(--text-muted); 
+}
+
+.footer-links a:hover { 
+  color: var(--text-main); 
+}
+
+.footer-bottom {
+  display: flex; 
+  justify-content: space-between; 
+  align-items: center;
+  border-top: 1px solid var(--border-color);
+  padding-top: 24px; 
+  color: var(--text-muted); 
+  font-size: 0.85rem;
+}
+
+.system-status { 
+  display: flex; 
+  align-items: center; 
+  gap: 8px; 
+}
+
+.system-status .dot { 
+  width: 8px; 
+  height: 8px; 
+  background: var(--success-color); 
+  border-radius: 50%; 
+}
+
+/* =========================================================
+   Mobile / Responsive Layout Fixes
+   ========================================================= */
+@media (max-width: 1024px) {
+  .hero-layout-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 768px) {
+  .header-container {
+    justify-content: space-between;
+  }
+  
+  .nav-brand {
+    margin-right: 0;
+  }
+  
+  .header-nav {
+    order: 3; 
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 8px;
+  }
+  
+  .theme-toggle-btn {
+    order: 2; 
+  }
+  
+  .header-nav .btn-primary {
+    flex: 1; 
+    text-align: center;
+    padding: 12px 8px;
+    font-size: 0.95rem;
+  }
+  
+  .hero-search-row { flex-direction: column; }
+  .hero-search-row .btn-primary { width: 100%; }
+  .insight-grid, .footer-grid { grid-template-columns: 1fr; }
+  .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+  .hero-stat-grid { grid-template-columns: 1fr; }
+}
+
+/* =========================================================
+   Map Page Required Overrides
+   ========================================================= */
+.map-page, .admin-shell { min-height: 100vh; }
+#map, #adminRouteMap { width: 100%; height: 100%; min-height: 60vh; border-radius: var(--radius-md); }
+.floating-card { position: absolute; z-index: 1000; background: var(--bg-card); padding: 20px; border-radius: var(--radius-md); box-shadow: var(--shadow-md); border: 1px solid var(--border-color); }
+.stop-item { padding: 12px; border-bottom: 1px solid var(--border-color); }
+/* =========================================================
+   Premium Live Bus Map Marker (Emoji & Offline States)
+   ========================================================= */
+.bus-marker-icon {
+  background: transparent !important;
+  border: none !important;
+  transition: opacity 0.3s ease;
+}
+
+.bus-pin-shell {
+  position: relative !important;
+  width: 44px !important;
+  height: 56px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  transition: transform 0.3s ease-out;
+}
+
+/* 🟢 ONLINE STATE: Live GPS Radar Pulse */
+.bus-pin-shell::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  width: 16px;
+  height: 8px;
+  background: rgba(59, 130, 246, 0.8); 
+  border-radius: 50%;
+  z-index: 0;
+  animation: gps-pulse 2s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+}
+
+/* The Circular Black Core (Emoji size set here) */
+.bus-pin-core {
+  width: 38px !important;
+  height: 38px !important;
+  border-radius: 50% !important;
+  background: #000000 !important;
+  border: 3px solid #ffffff !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.25) !important;
+  z-index: 2 !important;
+  position: relative !important;
+  margin-top: 2px !important;
+  font-size: 22px !important; /* ईमोजी का साइज */
+  line-height: 1 !important;
+  transition: background 0.3s, border-color 0.3s;
+}
+
+/* 🚫 CSS से ::after वाला ईमोजी हटा दिया गया है क्योंकि वह app.js से आ रहा है 🚫 */
+
+/* Hide the old square SVG icon */
+.bus-marker-svg {
+  display: none !important;
+}
+
+/* The Pointer Tail */
+.bus-pin-tail {
+  position: absolute !important;
+  left: 50% !important;
+  bottom: 10px !important;
+  width: 12px !important;
+  height: 12px !important;
+  background: #000000 !important;
+  border-right: 3px solid #ffffff !important;
+  border-bottom: 3px solid #ffffff !important;
+  transform: translateX(-50%) rotate(45deg) !important;
+  border-radius: 2px !important;
+  z-index: 1 !important;
+  box-shadow: 4px 4px 6px rgba(0, 0, 0, 0.15) !important;
+  transition: background 0.3s, border-color 0.3s;
+}
+
+@keyframes gps-pulse {
+  0% { transform: scale(0.5); opacity: 1; }
+  100% { transform: scale(4); opacity: 0; }
+}
+
+/* =========================================================
+   🔴 OFFLINE STATE (Triggered automatically by app.js)
+   ========================================================= */
+
+/* Turn off the live radar pulse */
+.bus-marker-icon.bus-marker-offline .bus-pin-shell::before {
+  display: none !important; 
+}
+
+/* Turn the core red */
+.bus-marker-icon.bus-marker-offline .bus-pin-core {
+  background: #dc2626 !important; 
+  border-color: #fecaca !important;
+  opacity: 0.85 !important; 
+}
+
+/* Turn the tail red */
+.bus-marker-icon.bus-marker-offline .bus-pin-tail {
+  background: #dc2626 !important;
+  border-right-color: #fecaca !important;
+  border-bottom-color: #fecaca !important;
+}
+
+/* Floating "OFFLINE" Badge above the pin */
+.bus-marker-icon.bus-marker-offline::after {
+  content: "OFFLINE";
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #dc2626;
+  color: white;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 999px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+  letter-spacing: 0.05em;
+  z-index: 10;
+}

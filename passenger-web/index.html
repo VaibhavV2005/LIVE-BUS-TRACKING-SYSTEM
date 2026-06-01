@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Sagar Go | Live Bus Tracking</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css?v=202605" />
+  </head>
+  <body class="dark-theme">
+    
+    <div class="ambient-bg"></div>
+
+    <header class="site-header">
+      <div class="header-container shell">
+        
+        <a class="nav-brand" href="./index.html">
+          <span>Sagar Go</span>
+        </a>
+        
+        <nav class="header-nav">
+          <a href="./passenger-map.html?busId=DEMO-101" class="btn-primary">Live Map</a>
+          <a href="./admin.html" class="btn-primary">Admin Panel</a>
+        </nav>
+        
+        <button id="homeThemeToggle" type="button" class="theme-toggle-btn" aria-label="Toggle dark or light mode">
+          <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+
+      </div>
+    </header>
+
+    <main class="shell home-shell">
+      
+      <section class="hero-layout-grid">
+        <div class="hero-search-card">
+          <h1>Track your bus.<br>Absolute precision.</h1>
+          <p class="hero-text">View the live route map, track arrivals in real-time, and manage your fleet seamlessly.</p>
+
+          <div class="hero-search-stack">
+            <div class="hero-search-row">
+              <input id="homeBusSearch" class="search-input" type="text" placeholder="Enter bus number (e.g. DEMO-101)" />
+              <a class="btn-primary" href="./passenger-map.html?busId=DEMO-101">Track Demo</a>
+            </div>
+          </div>
+
+          <div class="hero-stat-grid">
+            <article class="stat-card">
+              <strong id="homeLiveBusCount">0</strong>
+              <span>Active buses</span>
+            </article>
+            <article class="stat-card">
+              <strong id="homeStopCount">0</strong>
+              <span>Nearby stops</span>
+            </article>
+            <article class="stat-card">
+              <strong id="homeFavoriteCount">0</strong>
+              <span>Saved buses</span>
+            </article>
+          </div>
+        </div>
+
+        <aside class="hero-side-panel flat-card">
+          <div class="hero-panel-top">
+            <span class="signal-chip live"><span class="dot"></span> Live GPS</span>
+            <strong>DEMO-101</strong>
+          </div>
+          <div class="hero-route-copy">
+            <h2>Sagar City Loop</h2>
+            <p>Sub-second telemetry updates, live routing, and predictive ETAs built for modern networks.</p>
+          </div>
+        </aside>
+      </section>
+
+      <section class="home-section-block">
+        <div class="section-heading">
+          <h2>Active Network</h2>
+          <p id="homeBusStatus" class="text-muted">Connecting to live feed...</p>
+        </div>
+        <div id="homeBusList" class="card-grid"></div>
+      </section>
+
+      <section class="home-section-block">
+        <div class="section-heading">
+          <h2>Route Checkpoints</h2>
+          <p id="nearbyStopsStatus" class="text-muted">Proximity stops around your location</p>
+        </div>
+        <div id="nearbyStopsList" class="card-grid"></div>
+      </section>
+
+      <section class="insight-grid">
+        <article class="flat-card">
+          <div class="section-heading">
+            <h2>Saved Vehicles</h2>
+            <p class="text-muted">One-tap access to your daily commutes</p>
+          </div>
+          <div id="favoriteBusList" class="mini-card-grid"></div>
+        </article>
+
+        <article class="flat-card">
+          <div class="section-heading">
+            <h2>Recent History</h2>
+            <p class="text-muted">Resume tracking from previous sessions</p>
+          </div>
+          <div id="recentSearchList" class="mini-card-grid"></div>
+        </article>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="shell">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <h3>Sagar Go</h3>
+            <p>Enterprise-level live bus tracking and fleet management.</p>
+          </div>
+          <div class="footer-links">
+            <h4>Platform</h4>
+            <a href="./passenger-map.html?busId=DEMO-101">Live Map</a>
+            <a href="./admin.html">Control Center</a>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2026 Sagar Transport. All rights reserved.</p>
+          <div class="system-status">
+            <span class="dot"></span> Systems Operational
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="./config.js?v=202605"></script>
+    <script src="./app.js?v=202605"></script>
+  </body>
+</html>
